@@ -1,0 +1,136 @@
+<h1>Categorías</h1>
+<p class="subtitulo">
+  Administra las categorías de Boutique Calia.
+</p>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (mensaje()) {
+  <p class="mensaje">{{ mensaje() }}</p>
+}
+
+<section class="formulario-categoria">
+
+  <h2>{{ idEdicion ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+  <form #form="ngForm" (ngSubmit)="guardar()">
+
+    <label for="nombre">Nombre de la categoría</label>
+    <input
+      id="nombre"
+      type="text"
+      name="nombre"
+      [(ngModel)]="nombre"
+      placeholder="Ingrese el nombre"
+      required>
+
+    <label for="descripcion">Descripción</label>
+    <textarea
+      id="descripcion"
+      name="descripcion"
+      [(ngModel)]="descripcion"
+      placeholder="Descripción opcional"
+      rows="3">
+    </textarea>
+
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado" [(ngModel)]="estado">
+      <option value="activa">Activa</option>
+      <option value="inactiva">Inactiva</option>
+    </select>
+
+    <div class="acciones">
+      <button
+        type="submit"
+        [disabled]="form.invalid || guardando()">
+        {{ guardando() ? 'Guardando...' :
+           idEdicion ? 'Actualizar categoría' : 'Guardar categoría' }}
+      </button>
+
+      @if (idEdicion) {
+        <button
+          type="button"
+          class="secundario"
+          [disabled]="guardando()"
+          (click)="limpiarFormulario()">
+          Cancelar
+        </button>
+      }
+    </div>
+
+  </form>
+
+</section>
+
+<section class="listado-categorias">
+
+  <h2>Categorías registradas</h2>
+
+  @if (cargando()) {
+    <p>Cargando categorías...</p>
+  } @else {
+
+    <p>Total de categorías: {{ categorias().length }}</p>
+
+    @if (categorias().length === 0) {
+      <p>No hay categorías registradas.</p>
+    } @else {
+
+      <div class="tabla-contenedor">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (categoria of categorias(); track categoria.id) {
+              <tr>
+                <td>{{ categoria.nombre }}</td>
+                <td>{{ categoria.descripcion || 'Sin descripción' }}</td>
+
+                <td>
+                  <span
+                    class="estado"
+                    [class.activa]="categoria.estado === 'activa'"
+                    [class.inactiva]="categoria.estado === 'inactiva'">
+                    {{ categoria.estado === 'activa' ? 'Activa' : 'Inactiva' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="acciones-tabla">
+                    <button
+                      type="button"
+                      class="secundario"
+                      [disabled]="guardando()"
+                      (click)="editar(categoria)">
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="eliminar"
+                      [disabled]="guardando()"
+                      (click)="eliminar(categoria)">
+                      Eliminar
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+      </div>
+    }
+  }
+
+</section>

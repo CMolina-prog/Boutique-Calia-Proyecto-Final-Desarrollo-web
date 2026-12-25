@@ -1,0 +1,37 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "boutique-calia-frontend": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/boutique-calia-frontend",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{"glob":"**/*", "input":"public"}],
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {"production": {"outputHashing":"all"}, "development": {}},
+          "defaultConfiguration": "development"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {"buildTarget":"boutique-calia-frontend:build:production"},
+            "development": {"buildTarget":"boutique-calia-frontend:build:development"}
+          },
+          "defaultConfiguration":"development"
+        }
+      }
+    }
+  }
+}

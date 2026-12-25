@@ -1,0 +1,50 @@
+<section class="bienvenida">
+  <h1>Bienvenidos a {{ nombreProyecto }}</h1>
+  <p>{{ descripcion }}</p>
+</section>
+
+<section class="resumen-inventario">
+
+  <h2>Resumen del inventario</h2>
+  <p>Consulta el estado actual de los productos de la tienda.</p>
+
+  @if (cargando()) {
+    <p>Cargando información del inventario...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+
+    <button type="button" (click)="cargarResumen()">
+      Intentar nuevamente
+    </button>
+  } @else if (resumen(); as datos) {
+
+    <div class="indicadores">
+
+      <article class="indicador">
+        <h3>Productos registrados</h3>
+        <strong>{{ datos.totalProductos }}</strong>
+        <p>Total de productos en el sistema.</p>
+      </article>
+
+      <article class="indicador">
+        <h3>Unidades disponibles</h3>
+        <strong>{{ datos.totalUnidades }}</strong>
+        <p>Existencias actuales de la tienda.</p>
+      </article>
+
+      <article class="indicador">
+        <h3>Valor del inventario</h3>
+        <strong>₡{{ datos.valorInventario | number:'1.0-0' }}</strong>
+        <p>Valor total de los productos disponibles.</p>
+      </article>
+
+      <article class="indicador alerta">
+        <h3>Productos con stock bajo</h3>
+        <strong>{{ datos.stockBajo }}</strong>
+        <p>Productos que requieren atención.</p>
+      </article>
+
+    </div>
+  }
+
+</section>

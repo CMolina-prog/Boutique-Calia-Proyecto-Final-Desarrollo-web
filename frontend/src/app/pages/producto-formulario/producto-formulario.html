@@ -1,0 +1,84 @@
+<h1>{{ id() ? 'Editar producto' : 'Nuevo producto' }}</h1>
+
+@if (cargando()) {
+  <p>Cargando datos...</p>
+} @else {
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form #form="ngForm" (ngSubmit)="guardar()">
+
+    <label>Nombre del producto</label>
+    <input type="text" name="nombre"
+           [(ngModel)]="nombre"
+           #nombreCampo="ngModel" required>
+
+    @if (nombreCampo.touched && nombreCampo.invalid) {
+      <small class="mensaje-validacion">
+        El nombre del producto es obligatorio.
+      </small>
+    }
+
+    <label>Precio en colones</label>
+    <input type="number" name="precioBase"
+           [(ngModel)]="precioBase"
+           #precioCampo="ngModel" min="1" required>
+
+    @if (precioCampo.touched && precioCampo.invalid) {
+      <small class="mensaje-validacion">
+        Ingrese un precio mayor o igual a cero.
+      </small>
+    }
+
+    <label>Existencias</label>
+    <input type="number" name="stock"
+           [(ngModel)]="stock"
+           #stockCampo="ngModel" min="0" step="1" required>
+
+    @if (stockCampo.touched && (stockCampo.invalid || (stock !== null && stock % 1 !== 0))) {
+      <small class="mensaje-validacion">
+        Las existencias deben ser un número entero mayor o igual a cero.
+      </small>
+    }
+
+    <label>Categoría</label>
+    <select name="categoriaId"
+            [(ngModel)]="categoriaId"
+            #categoriaCampo="ngModel" required>
+
+      <option [ngValue]="null">Seleccione una categoría</option>
+
+      @for (c of categorias(); track c.id) {
+        <option [ngValue]="c.id">{{ c.nombre }}</option>
+      }
+
+    </select>
+
+    @if (categoriaCampo.touched && categoriaCampo.invalid) {
+      <small class="mensaje-validacion">
+        Debe seleccionar una categoría.
+      </small>
+    }
+
+    <label>Tipo de producto</label>
+    <select name="tipo" [(ngModel)]="tipo" required>
+      <option value="prenda">Prenda</option>
+      <option value="accesorio">Accesorio</option>
+    </select>
+
+    <label>Descripción</label>
+    <textarea name="descripcion"
+              [(ngModel)]="descripcion"
+              rows="3"></textarea>
+
+    <button type="submit"
+            [disabled]="form.invalid || guardando() || (stock !== null && stock % 1 !== 0)">
+      {{ guardando() ? 'Guardando...' : 'Guardar producto' }}
+    </button>
+
+    <a routerLink="/productos">Cancelar</a>
+
+  </form>
+}

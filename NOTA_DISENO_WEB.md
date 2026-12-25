@@ -1,0 +1,1 @@
+Diseño sobrio y minimalista. Interfaz blanca con bordes grises, sin degradados, ilustraciones ni elementos decorativos. Se mantienen los tres componentes, la interpolación, los modelos y la lógica de TypeScript.

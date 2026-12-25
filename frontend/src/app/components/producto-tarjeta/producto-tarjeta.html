@@ -1,0 +1,24 @@
+<article class="tarjeta">
+
+  <h3>{{ producto().nombre }}</h3>
+
+  <p class="tipo">{{ producto().tipo }}</p>
+
+  <p class="precio">
+    {{ producto().precioBase | currency:'CRC':'symbol':'1.0-0' }}
+  </p>
+
+  <p>Existencias: {{ producto().stock }} unidades</p>
+
+  <span class="estado"
+        [class.disponible]="producto().stock > 5"
+        [class.bajo]="producto().stock > 0 && producto().stock <= 5"
+        [class.agotado]="producto().stock === 0">
+    {{ producto().stock | estadoStock }}
+  </span>
+
+  <button (click)="verDetalle.emit(producto().id)">
+    Ver detalle
+  </button>
+
+</article>

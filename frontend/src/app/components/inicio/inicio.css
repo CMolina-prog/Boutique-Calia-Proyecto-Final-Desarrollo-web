@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.bienvenida {
+  margin-bottom: 32px;
+}
+
+.bienvenida h1 {
+  font-size: 36px;
+  color: #262626;
+  margin-bottom: 12px;
+}
+
+.bienvenida p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.resumen-inventario h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.resumen-inventario > p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.indicador {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.indicador h3 {
+  font-size: 16px;
+  color: #555;
+  margin: 0 0 16px;
+}
+
+.indicador strong {
+  display: block;
+  font-size: 32px;
+  color: #262626;
+  margin-bottom: 12px;
+}
+
+.indicador p {
+  font-size: 14px;
+  color: #777;
+  margin: 0;
+}
+
+.alerta {
+  border-left: 4px solid #b94a48;
+}
+
+.alerta strong {
+  color: #b94a48;
+}
+
+.error {
+  background: #fbe8e8;
+  color: #a33b3b;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+button {
+  background: #333;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  :host {
+    padding: 12px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .bienvenida h1 {
+    font-size: 28px;
+  }
+}

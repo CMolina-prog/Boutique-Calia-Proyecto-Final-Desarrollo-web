@@ -1,0 +1,3 @@
+import { Component } from '@angular/core';
+@Component({selector:'app-pie-pagina', standalone:true, templateUrl:'./pie-pagina.html', styleUrl:'./pie-pagina.css'})
+export class PiePagina {}

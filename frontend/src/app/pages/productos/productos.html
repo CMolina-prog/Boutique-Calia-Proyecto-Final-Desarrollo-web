@@ -1,0 +1,70 @@
+<h1>Inventario</h1>
+
+<p>Productos registrados: {{ productos().length }}</p>
+<p>Productos con stock bajo: {{ stockBajo() }}</p>
+
+<div class="acciones">
+  <input
+    type="text"
+    placeholder="Buscar producto..."
+    #buscar
+    (input)="busqueda.set(buscar.value)"
+  >
+
+  <a routerLink="/productos/nuevo">Nuevo producto</a>
+</div>
+
+<div class="filtro-categoria">
+
+  <label for="categoria">Filtrar por categoría</label>
+
+  <select
+    id="categoria"
+    [value]="categoriaSeleccionada()"
+    (change)="categoriaSeleccionada.set($any($event.target).value)">
+
+    <option value="">Todas las categorías</option>
+
+    @for (categoria of categorias(); track categoria.id) {
+      <option [value]="categoria.id">
+        {{ categoria.nombre }}
+      </option>
+    }
+
+  </select>
+
+  <button
+    type="button"
+    class="limpiar-filtros"
+    (click)="limpiarFiltros()">
+    Limpiar filtros
+  </button>
+
+</div>
+
+@if (errorCategorias()) {
+  <p class="error">{{ errorCategorias() }}</p>
+}
+
+<p class="resultados">
+  Mostrando {{ filtrados().length }} de {{ productos().length }} productos.
+</p>
+
+@if (cargando()) {
+  <p>Cargando productos...</p>
+} @else if (error()) {
+  <p>{{ error() }}</p>
+} @else {
+  <div class="productos">
+    @for (p of filtrados(); track p.id) {
+
+      <app-producto-tarjeta
+        [producto]="p"
+        (verDetalle)="verDetalle($event)"
+      />
+
+    } @empty {
+      <p>No se encontraron productos.</p>
+    }
+  </div>
+}

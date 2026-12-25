@@ -1,0 +1,104 @@
+@baseUrl = http://localhost:3000/api
+
+### Verificar funcionamiento de la API
+GET {{baseUrl}}
+
+### Listar categorías
+GET {{baseUrl}}/categorias
+
+### Crear categoría
+# @name nuevaCategoria
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+    "nombre": "Categoría de prueba",
+    "descripcion": "Registro para comprobar la API",
+    "estado": "activa"
+}
+
+### Consultar categoría por ID
+GET {{baseUrl}}/categorias/{{nuevaCategoria.response.body.$._id}}
+
+### Actualizar categoría
+PUT {{baseUrl}}/categorias/{{nuevaCategoria.response.body.$._id}}
+Content-Type: application/json
+
+{
+    "nombre": "Categoría actualizada",
+    "estado": "activa"
+}
+
+### Crear categoría inválida - Error 400
+POST {{baseUrl}}/categorias
+Content-Type: application/json
+
+{
+    "nombre": "",
+    "estado": "incorrecto"
+}
+
+### Consultar categoría inexistente - Error 404
+GET {{baseUrl}}/categorias/000000000000000000000000
+
+### Listar productos
+GET {{baseUrl}}/productos
+
+### Crear producto
+# @name nuevoProducto
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Blusa de prueba",
+    "precioBase": 9500,
+    "stock": 10,
+    "categoriaId": "{{nuevaCategoria.response.body.$._id}}",
+    "tipo": "prenda",
+    "descripcion": "Producto para comprobar la API"
+}
+### Consultar producto por ID
+GET {{baseUrl}}/productos/{{nuevoProducto.response.body.$._id}}
+
+### Actualizar producto
+PUT {{baseUrl}}/productos/{{nuevoProducto.response.body.$._id}}
+Content-Type: application/json
+
+{
+    "nombre": "Blusa actualizada",
+    "precioBase": 10000,
+    "stock": 15
+}
+
+### Filtrar productos por categoría
+GET {{baseUrl}}/productos?categoria={{nuevaCategoria.response.body.$._id}}
+
+### Consultar resumen del inventario
+GET {{baseUrl}}/productos/resumen
+
+### Crear producto inválido - Error 400
+POST {{baseUrl}}/productos
+Content-Type: application/json
+
+{
+    "nombre": "Producto inválido",
+    "precioBase": -500,
+    "stock": -2,
+    "categoriaId": "{{nuevaCategoria.response.body.$._id}}",
+    "tipo": "prenda"
+}
+
+### Consultar producto inexistente - Error 404
+GET {{baseUrl}}/productos/000000000000000000000000
+
+### Intentar eliminar categoría con productos - Error 400
+DELETE {{baseUrl}}/categorias/{{nuevaCategoria.response.body.$._id}}
+
+### Eliminar producto de prueba
+DELETE {{baseUrl}}/productos/{{nuevoProducto.response.body.$._id}}
+
+### Eliminar categoría de prueba
+DELETE {{baseUrl}}/categorias/{{nuevaCategoria.response.body.$._id}}
+
+### Probar ruta inexistente - Error 404
+GET {{baseUrl}}/ruta-inexistente

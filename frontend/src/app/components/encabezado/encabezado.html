@@ -1,0 +1,35 @@
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      BOUTIQUE CALIA
+      <small>Gestión de inventario</small>
+    </div>
+ <div class="stage">ECN-24 · Proyecto final</div>
+  </div>
+
+  <nav class="menu">
+    <a routerLink="/"
+       routerLinkActive="activo"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+
+    <a routerLink="/productos"
+       routerLinkActive="activo"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Inventario
+    </a>
+
+    <a routerLink="/productos/nuevo"
+       routerLinkActive="activo">
+      Nuevo producto
+    </a>
+ 
+    <a routerLink="/categorias"
+   routerLinkActive="activo"
+   [routerLinkActiveOptions]="{ exact: true }">
+  Categorías
+</a>
+
+  </nav>
+</header>

@@ -1,0 +1,25 @@
+=== BOUTIQUE CALIA / DEMOSTRACIÓN DE REGLAS ===
+Entidades: 5 productos, 5 categorías, 5 ventas
+
+REGLAS DE PRODUCTOS
+Stock bajo (<=5): Pantalón recto, Vestido midi
+Valor total del inventario: ₡371870.00
+Precio con polimorfismo: Blusa floral: ₡9605.00 | Pantalón recto: ₡13560.00 | Vestido midi: ₡20340.00 | Bolso pequeño: ₡10260.00 | Collar dorado: ₡4860.00
+
+REGLAS DE CATEGORÍAS
+Categorías activas: Blusas, Pantalones, Vestidos, Bolsos
+Productos por categoría: Blusas: 1 | Pantalones: 1 | Vestidos: 1 | Bolsos: 1 | Joyería: 1
+
+REGLAS DE VENTAS
+Ventas pagadas: 1, 3, 5
+Ingresos por ventas pagadas: ₡54130.00
+
+REPOSITORIO GENÉRICO
+Buscar producto 4: Bolso pequeño
+Filtrar stock mayor que 6: Blusa floral, Collar dorado
+Eliminar ID inexistente: false
+
+CONTROL DE STOCK AL VENDER
+Venta validada: true
+Stock de blusa después de venta: 8
+Venta sin stock suficiente: false
